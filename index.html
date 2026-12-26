@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>KEVO</title>
+<body style="margin:0;background:#000;color:#f4ecd8;font-family:system-ui,sans-serif;text-align:center" dir="rtl">
+<p id="w" style="padding:40px">لحظة...</p>
+<script>
+var API='https://script.google.com/macros/s/AKfycbzNA6_WYKdxEKGFEAMOMQ25GY5kBF7mCuLYwGaBcRCnqQ0sTFPDOxW1a6VkssBYOb7DXQ/exec';
+function call(f,a){return fetch(API+'?api='+f,{method:'POST',credentials:'omit',body:JSON.stringify(a)}).then(function(r){return r.json()})}
+function runner(ok,bad){var o={withSuccessHandler:function(f){return runner(f,bad)},withFailureHandler:function(f){return runner(ok,f)}};
+['verify','getAccount','getCode'].forEach(function(n){o[n]=function(){call(n,[].slice.call(arguments)).then(ok,bad)}});return o}
+window.google={script:{run:runner()}};
+call('page',[]).then(function(r){document.open();document.write(r.html);document.close()},function(){document.getElementById('w').textContent='صار خلل، حدّث الصفحة.'});
+</script>
