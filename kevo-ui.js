@@ -34,16 +34,12 @@ function motion(){
   document.addEventListener('click',function(e){
     var s=e.target.closest&&e.target.closest('summary');if(!s||calm())return;
     var d=s.parentNode;
-    if(less()){
-      var p=s.nextElementSibling;if(!p)return;
-      if(!d.open){setTimeout(function(){p.animate([{opacity:0},{opacity:1}],{duration:400})},0);return}
-      e.preventDefault();p.animate([{opacity:1},{opacity:0}],{duration:220}).onfinish=function(){d.open=false};return;
-    }
     e.preventDefault();
     var from=d.offsetHeight;if(d.kvA)d.kvA.cancel();
     var open=!d.open||d.kvC;d.style.boxSizing='border-box';d.open=open;var to=d.offsetHeight;d.open=true;d.kvC=!open;
     d.style.overflow='hidden';
     d.kvA=d.animate({height:[from+'px',to+'px']},{duration:320,easing:EASE});
+    var p=s.nextElementSibling;if(p)p.animate(open?[{opacity:0},{opacity:1}]:[{opacity:1},{opacity:0}],{duration:320,easing:'ease'});
     d.kvA.onfinish=function(){d.open=open;d.kvC=false;d.kvA=null;d.style.overflow='';d.style.boxSizing=''};
   });
   // «عرض المزيد»: الألعاب الجديدة تطلع وحدة ورا الثانية
@@ -101,7 +97,7 @@ function tutorials(from){
 }
 function boot(){
   var st=document.createElement('style');
-  st.textContent='#kv-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;box-sizing:border-box;padding:12px 12px 0;direction:rtl}#kv-bar>#kv-shop{order:1}#kv-bar>#kv-vid{order:2}#kv-bar>#kv-wa{order:3}#kv-bar>#kv-th{order:4;margin-inline-start:auto}#kv-bar>#kv-lg{order:5}@media(max-width:420px){#kv-bar>#kv-shop,#kv-bar>#kv-vid,#kv-bar>#kv-th,#kv-bar>#kv-lg{font-size:13px;padding:9px 10px}}@media(max-width:480px){html[data-kv] #kv-bar::after{content:"";order:4;flex-basis:100%}html[data-kv] #kv-bar>#kv-wa{order:2}html[data-kv] #kv-bar>#kv-th{order:3}html[data-kv] #kv-bar>#kv-vid{order:5}html[data-kv] #kv-bar>#kv-lg{order:6;margin-inline-start:auto}}html[lang=en] #kv-bar{direction:ltr}#kv-bar>*{font:600 14px/1 Tajawal,system-ui,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid #6b5220;background:#0d0b07;color:#ffcf4d;cursor:pointer;text-decoration:none}#kv-bar>a{background:linear-gradient(135deg,#ffe08a,#f2a900);color:#140e00;border-color:transparent}html[data-theme=light] #kv-bar>button{background:#fff;color:#6b4a00;border-color:#dcc98f}#kv-bar>:focus-visible{outline:2px solid #f2a900;outline-offset:2px}#kv-bar>*{transition:transform .22s cubic-bezier(.22,1,.36,1),filter .22s,background-color .35s,color .35s,border-color .35s}#kv-bar>*:hover{transform:translateY(-2px);filter:brightness(1.12)}#kv-bar>*:active{transform:scale(.93)}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}@media(prefers-reduced-motion:reduce){#kv-bar>*:hover,#kv-bar>*:active{transform:none}}';
+  st.textContent='#kv-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;box-sizing:border-box;padding:12px 12px 0;direction:ltr}#kv-bar>*{unicode-bidi:plaintext;text-align:center;box-sizing:border-box}#kv-bar>#kv-shop{min-width:122px}#kv-bar>#kv-vid{min-width:108px}#kv-bar>#kv-th,#kv-bar>#kv-lg{min-width:86px}html[data-kv=admin] #kv-bar>#kv-wa{min-width:104px}#kv-bar>#kv-shop{order:1}#kv-bar>#kv-vid{order:2}#kv-bar>#kv-wa{order:3}#kv-bar>#kv-th{order:4;margin-inline-start:auto}#kv-bar>#kv-lg{order:5}@media(max-width:420px){#kv-bar>#kv-shop,#kv-bar>#kv-vid,#kv-bar>#kv-th,#kv-bar>#kv-lg{font-size:13px;padding:9px 10px}}@media(max-width:480px){html[data-kv] #kv-bar::after{content:"";order:4;flex-basis:100%}html[data-kv] #kv-bar>#kv-wa{order:2}html[data-kv] #kv-bar>#kv-th{order:3}html[data-kv] #kv-bar>#kv-vid{order:5}html[data-kv] #kv-bar>#kv-lg{order:6;margin-inline-start:auto}}#kv-bar>*{font:600 14px/1 Tajawal,system-ui,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid #6b5220;background:#0d0b07;color:#ffcf4d;cursor:pointer;text-decoration:none}#kv-bar>a{background:linear-gradient(135deg,#ffe08a,#f2a900);color:#140e00;border-color:transparent}html[data-theme=light] #kv-bar>button{background:#fff;color:#6b4a00;border-color:#dcc98f}#kv-bar>:focus-visible{outline:2px solid #f2a900;outline-offset:2px}#kv-bar>*{transition:transform .22s cubic-bezier(.22,1,.36,1),filter .22s,background-color .35s,color .35s,border-color .35s}#kv-bar>*:hover{transform:translateY(-2px);filter:brightness(1.12)}#kv-bar>*:active{transform:scale(.93)}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}@media(prefers-reduced-motion:reduce){#kv-bar>*:hover,#kv-bar>*:active{transform:none}}';
   var kv=document.getElementById('steps')?'cust':document.getElementById('g')?'admin':'';if(kv){document.documentElement.setAttribute('data-kv',kv);st.textContent+=CSS}
   document.head.appendChild(st);
   var bar=document.createElement('div');bar.id='kv-bar';
