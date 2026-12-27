@@ -24,15 +24,22 @@ function node(n){
   for(var c=n.firstChild;c;c=c.nextSibling)node(c);
 }
 function btn(t,f){var b=document.createElement(f?'button':'a');b.type='button';b.textContent=t;if(f)b.onclick=f;return b}
-// الحركة الناعمة: تتوقف لو الجهاز مفعّل تقليل الحركة
+// الحركة الناعمة: لو الجهاز مفعّل تقليل الحركة تصير تلاشي خفيف بدون تكبير ولا تحريك
 var EASE='cubic-bezier(.22,1,.36,1)';
-function calm(){return !Element.prototype.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+function calm(){return !Element.prototype.animate}
+function less(){return window.matchMedia('(prefers-reduced-motion: reduce)').matches}
 function smooth(f){if(calm()||!document.startViewTransition)f();else document.startViewTransition(f)}
 function motion(){
   // الأسئلة الشائعة تنفتح وتنقفل بالتدريج
   document.addEventListener('click',function(e){
     var s=e.target.closest&&e.target.closest('summary');if(!s||calm())return;
-    var d=s.parentNode;e.preventDefault();
+    var d=s.parentNode;
+    if(less()){
+      var p=s.nextElementSibling;if(!p)return;
+      if(!d.open){setTimeout(function(){p.animate([{opacity:0},{opacity:1}],{duration:400})},0);return}
+      e.preventDefault();p.animate([{opacity:1},{opacity:0}],{duration:220}).onfinish=function(){d.open=false};return;
+    }
+    e.preventDefault();
     var from=d.offsetHeight;if(d.kvA)d.kvA.cancel();
     var open=!d.open||d.kvC;d.style.boxSizing='border-box';d.open=open;var to=d.offsetHeight;d.open=true;d.kvC=!open;
     d.style.overflow='hidden';
@@ -45,7 +52,7 @@ function motion(){
     var hid=[].filter.call(document.querySelectorAll('.games a'),function(a){return !a.offsetWidth});
     if(!hid.length)return;
     setTimeout(function(){hid.filter(function(a){return a.offsetWidth}).forEach(function(a,i){
-      a.animate([{opacity:0,transform:'translateY(18px) scale(.95)'},{opacity:1,transform:'none'}],{duration:420,delay:i*55,easing:EASE,fill:'backwards'});
+      a.animate(less()?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'translateY(18px) scale(.95)'},{opacity:1,transform:'none'}],{duration:420,delay:i*55,easing:EASE,fill:'backwards'});
     })},0);
   },true);
 }
@@ -77,7 +84,7 @@ function tutorials(from){
   function play(back){
     var a=from.getBoundingClientRect(),b=inner.getBoundingClientRect();
     inner.style.transformOrigin=(a.left+a.width/2-b.left)+'px '+(a.top+a.height/2-b.top)+'px';
-    var k=[{opacity:0,transform:'scale(.35)'},{opacity:1,transform:'none'}],o={duration:back?260:420,easing:EASE,direction:back?'reverse':'normal',fill:'both'};
+    var k=less()?[{opacity:0},{opacity:1}]:[{opacity:0,transform:'scale(.35)'},{opacity:1,transform:'none'}],o={duration:back?260:420,easing:EASE,direction:back?'reverse':'normal',fill:'both'};
     box.animate([{opacity:0},{opacity:1}],o);
     return inner.animate(k,o);
   }
@@ -94,7 +101,7 @@ function tutorials(from){
 }
 function boot(){
   var st=document.createElement('style');
-  st.textContent='#kv-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;box-sizing:border-box;padding:12px 12px 0;direction:rtl}#kv-bar>#kv-shop{order:1}#kv-bar>#kv-vid{order:2}#kv-bar>#kv-wa{order:3}#kv-bar>#kv-th{order:4;margin-inline-start:auto}#kv-bar>#kv-lg{order:5}@media(max-width:420px){#kv-bar>#kv-shop,#kv-bar>#kv-vid,#kv-bar>#kv-th,#kv-bar>#kv-lg{font-size:13px;padding:9px 10px}}@media(max-width:480px){html[data-kv] #kv-bar::after{content:"";order:4;flex-basis:100%}html[data-kv] #kv-bar>#kv-wa{order:2}html[data-kv] #kv-bar>#kv-th{order:3}html[data-kv] #kv-bar>#kv-vid{order:5}html[data-kv] #kv-bar>#kv-lg{order:6;margin-inline-start:auto}}html[lang=en] #kv-bar{direction:ltr}#kv-bar>*{font:600 14px/1 Tajawal,system-ui,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid #6b5220;background:#0d0b07;color:#ffcf4d;cursor:pointer;text-decoration:none}#kv-bar>a{background:linear-gradient(135deg,#ffe08a,#f2a900);color:#140e00;border-color:transparent}html[data-theme=light] #kv-bar>button{background:#fff;color:#6b4a00;border-color:#dcc98f}#kv-bar>:focus-visible{outline:2px solid #f2a900;outline-offset:2px}#kv-bar>*{transition:transform .22s cubic-bezier(.22,1,.36,1),filter .22s,background-color .35s,color .35s,border-color .35s}#kv-bar>*:hover{transform:translateY(-2px);filter:brightness(1.12)}#kv-bar>*:active{transform:scale(.93)}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}@media(prefers-reduced-motion:reduce){#kv-bar>*{transition:none}}';
+  st.textContent='#kv-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;box-sizing:border-box;padding:12px 12px 0;direction:rtl}#kv-bar>#kv-shop{order:1}#kv-bar>#kv-vid{order:2}#kv-bar>#kv-wa{order:3}#kv-bar>#kv-th{order:4;margin-inline-start:auto}#kv-bar>#kv-lg{order:5}@media(max-width:420px){#kv-bar>#kv-shop,#kv-bar>#kv-vid,#kv-bar>#kv-th,#kv-bar>#kv-lg{font-size:13px;padding:9px 10px}}@media(max-width:480px){html[data-kv] #kv-bar::after{content:"";order:4;flex-basis:100%}html[data-kv] #kv-bar>#kv-wa{order:2}html[data-kv] #kv-bar>#kv-th{order:3}html[data-kv] #kv-bar>#kv-vid{order:5}html[data-kv] #kv-bar>#kv-lg{order:6;margin-inline-start:auto}}html[lang=en] #kv-bar{direction:ltr}#kv-bar>*{font:600 14px/1 Tajawal,system-ui,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid #6b5220;background:#0d0b07;color:#ffcf4d;cursor:pointer;text-decoration:none}#kv-bar>a{background:linear-gradient(135deg,#ffe08a,#f2a900);color:#140e00;border-color:transparent}html[data-theme=light] #kv-bar>button{background:#fff;color:#6b4a00;border-color:#dcc98f}#kv-bar>:focus-visible{outline:2px solid #f2a900;outline-offset:2px}#kv-bar>*{transition:transform .22s cubic-bezier(.22,1,.36,1),filter .22s,background-color .35s,color .35s,border-color .35s}#kv-bar>*:hover{transform:translateY(-2px);filter:brightness(1.12)}#kv-bar>*:active{transform:scale(.93)}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}@media(prefers-reduced-motion:reduce){#kv-bar>*:hover,#kv-bar>*:active{transform:none}}';
   var kv=document.getElementById('steps')?'cust':document.getElementById('g')?'admin':'';if(kv){document.documentElement.setAttribute('data-kv',kv);st.textContent+=CSS}
   document.head.appendChild(st);
   var bar=document.createElement('div');bar.id='kv-bar';
