@@ -50,3 +50,7 @@ function boot(){
 }
 if(document.body)boot();else document.addEventListener('DOMContentLoaded',boot);
 })();
+
+// شعار المتجر أيقونة للصفحة (الصفحات المحمّلة من السكربت تفقد وسوم الرأس)
+(function(){if(document.querySelector('link[rel="apple-touch-icon"]'))return;
+[['icon','https://cdn.files.salla.network/theme/3549500/95fe896e-9de7-429f-a80e-daf849dd3dd8-original.png'],['apple-touch-icon','https://cdn.files.salla.network/theme/3549500/ff63c267-c9d9-4698-9fc1-509610f45602-original.png']].forEach(function(x){var l=document.createElement('link');l.rel=x[0];l.href=x[1];(document.head||document.documentElement).appendChild(l)})})();
