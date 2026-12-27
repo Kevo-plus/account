@@ -41,7 +41,7 @@ function boot(){
     [].forEach.call(document.querySelectorAll('main[dir]'),function(m){m.dir=dir});
     th.textContent=theme==='dark'?(lang==='en'?'☀ Light':'☀ فاتح'):(lang==='en'?'☾ Dark':'☾ داكن');
     lg.textContent=lang==='ar'?'English':'العربية';
-    shop.textContent=lang==='en'?'Store':'المتجر';
+    shop.textContent=lang==='en'?'Go to store':'الذهاب للمتجر';
     node(document.body);
   }
   apply();
