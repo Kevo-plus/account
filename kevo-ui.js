@@ -9,7 +9,7 @@ var D={
 'أسئلة شائعة':'FAQ','ضغطت الزر وما طلع كود':'I pressed the button and got no code','سجّل دخول في ستيم أول، انتظر دقيقة، ثم اضغط الزر مرة ثانية.':'Sign in to Steam first, wait a minute, then press the button again.','خلصت أكوادي':'I used all my codes','تواصل مع الدعم ونعيد لك العدد.':'Contact support and we will reset your count.','حسابي ما طلع':'My account does not show','تأكد إن رقم الجوال هو اللي في الطلب، وإذا ما زبط تواصل مع الدعم.':'Make sure the mobile number matches the order. If it still fails, contact support.','ألعاب ثانية من KEVO':'More games from KEVO','تواصل مع الدعم واتساب':'Contact support on WhatsApp','زيارة المتجر':'Visit the store','غير متوفر':'Not available',
 'اكتب رقم الجوال ورقم الطلب.':'Enter your mobile number and order number.','انتهت الجلسة، أعد إدخال بياناتك.':'Session expired, enter your details again.','حسابك لسا ما تفعّل له استلام الكود، تواصل مع الدعم.':'Code delivery is not enabled for this account yet, contact support.','خلصت أكوادك لهذا الحساب، تواصل مع الدعم.':'No codes left for this account, contact support.','سجّل دخول في ستيم من جديد، ثم اضغط بعد دقيقة.':'Sign in to Steam again, then press after a minute.','صار خلل، حاول بعد شوي أو تواصل مع الدعم.':'Something went wrong, try later or contact support.','ما لقينا طلب مدفوع بهذي البيانات.':'No paid order found with these details.','ما وصل كود جديد. سجّل دخول في ستيم، وانتظر دقيقة، ثم اضغط مرة ثانية.':'No new code yet. Sign in to Steam, wait a minute, then press again.','محاولات كثيرة، جرّب بعد ساعة.':'Too many attempts, try again in an hour.','صار خلل، حاول مرة ثانية.':'Something went wrong, try again.',
 'سجّل دخولك بحساب المتجر':'Sign in with the store account','انتهت الجلسة، سجّل دخولك مرة ثانية':'Session expired, sign in again','أفحص كل الإيميلات، تاخذ أقل من دقيقة...':'Checking all emails, under a minute...','ما تم الفحص، اضغط «حدّث الكل» مرة ثانية.':'Check failed, press "Refresh all" again.','انفصل ربط الإيميل، أعد ربطه':'Email link is broken, link it again','ما قدرت أفحص الربط، حدّث مرة ثانية':'Could not check the link, refresh again','اسم المستخدم في الملف غير المحفوظ':'Username in the file differs from the saved one','كلمة المرور في الملف غير المحفوظة':'Password in the file differs from the saved one','ما انقرأ الملف، تأكد من اسم المستخدم وكلمة المرور فيه':'Could not read the file, check its username and password','ما له ملف، حط رابطه':'No file, add its link','ناقص اسم المستخدم أو كلمة المرور':'Username or password missing','ما تم، حاول مرة ثانية.':'Failed, try again.','حدّث الكل':'Refresh all','+ ربط إيميل جديد':'+ Link a new email','+ ربط إيميل':'+ Link email','ابحث باسم اللعبة أو الإيميل':'Search by game or email','بحث':'Search','الكل':'All','مشترك':'Shared','خاص':'Private','خروج':'Sign out','كل المربوطة تمام ✅':'All linked accounts are fine ✅','الإيميل':'Email','ما انضاف':'Not added','ما هو في جدول المنتجات':'Not in the products sheet','مطابق للملف ✅':'Matches the file ✅','أعد ربطه':'Link again','اعتمد اللي في الملف':'Use the file values','افتح الملف للتعديل':'Open file to edit','جرّب الكود':'Test code','حفظ':'Save','تغيير':'Change','رابط ملف الحساب':'Account file link',
-'بيانات حسابات':'Account data','عرض المزيد':'Show more','تحديث':'Refresh','كل الحسابات':'All accounts','غير مستخدم':'Unused','ابحث باسم اللعبة':'Search by game','لحظة، أقرأ ملفاتك...':'One moment, reading your files...','ما انقرأ':'Could not read','تعذرت قراءة الملف، اضغط تحديث':'Could not read the file, press Refresh','جاري القراءة...':'Reading...'
+'بيانات حسابات':'Account data','عرض المزيد':'Show more','الشروحات':'Tutorials','إغلاق':'Close','شغّل الشرح':'Play video','افتح في يوتيوب':'Open on YouTube','شرح الحساب الأونلاين':'Online account guide','شرح الحساب الأوفلاين':'Offline account guide','تحديث':'Refresh','كل الحسابات':'All accounts','غير مستخدم':'Unused','ابحث باسم اللعبة':'Search by game','لحظة، أقرأ ملفاتك...':'One moment, reading your files...','ما انقرأ':'Could not read','تعذرت قراءة الملف، اضغط تحديث':'Could not read the file, press Refresh','جاري القراءة...':'Reading...'
 };
 var P=[[/^(.*): تم استخدام هذا الحساب$/,'$1: this account was already used'],[/^غير مربوط \((\d+)\)$/,'Unlinked ($1)'],[/^رقم (\d+)$/,'No. $1'],[/^ما قدرت أوصل لقوقل درايف\..*\(([^)]*)\)$/,'Could not reach Google Drive. Allow the page to use it in settings, then press Refresh. ($1)'],[/^يحتاج منك \((\d+)\)$/,'Needs you ($1)'],[/^تمام \((\d+)\)$/,'OK ($1)'],[/^المربوطة \((\d+)\)$/,'Linked ($1)'],[/^إيميلات ما انربطت \((\d+)\)$/,'Unlinked emails ($1)'],[/^اعتمد اللي في الملفات \((\d+)\)$/,'Use file values ($1)'],[/^إيميلات غير مستخدمة \((\d+)\)$/,'Unused emails ($1)'],[/^قرأت (\d+) من (\d+)\.\.\.$/,'Read $1 of $2...'],[/^(\d+) حساب: مشترك (\d+)، خاص (\d+)\. وغير مستخدم: (\d+)(?:\. فيه (\d+) يحتاج تشيّك عليه)?$/,function(m,a,s,p,u,b){return a+' accounts: '+s+' shared, '+p+' private. Unused: '+u+(b?'. '+b+' need checking':'')}],[/^الباقي لك لهذا الحساب: (\d+)$/,'Codes left for this account: $1'],[/^لكل حساب (\d+) أكواد، فلا تطلب الكود إلا وستيم ينتظره\.$/,'Each account has $1 codes, so only request one when Steam is waiting for it.']];
 function tr(s){var k=s.trim();if(!k)return s;var o=D[k];if(o===undefined)for(var i=0;i<P.length;i++)if(P[i][0].test(k)){o=k.replace(P[i][0],P[i][1]);break}return o===undefined?s:s.replace(k,function(){return o})}
@@ -24,16 +24,46 @@ function node(n){
   for(var c=n.firstChild;c;c=c.nextSibling)node(c);
 }
 function btn(t,f){var b=document.createElement(f?'button':'a');b.type='button';b.textContent=t;if(f)b.onclick=f;return b}
+// الشروحات: أي مقطع جديد ينضاف سطر هنا
+var VIDEOS=[['bShLVTqCLlk','شرح الحساب الأوفلاين','2:04'],['wELy48kQdlE','شرح الحساب الأونلاين','2:15']];
+var VCSS='#kv-tut{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.82);overflow:auto;padding:20px 12px;box-sizing:border-box;font-family:Tajawal,system-ui,sans-serif}#kv-tut .in{max-width:760px;margin:0 auto;background:#0d0b07;color:#f4ecd8;border:1px solid #6b5220;border-radius:18px 4px;padding:16px}#kv-tut header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}#kv-tut h2{margin:0;font-size:22px;color:#ffcf4d}#kv-tut .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}#kv-tut article{border:1px solid #3d3118;border-radius:12px;overflow:hidden;text-align:center}#kv-tut .frame{position:relative;aspect-ratio:16/9;background:#000}#kv-tut .frame>*{position:absolute;inset:0;width:100%;height:100%;border:0}#kv-tut .play{cursor:pointer;background:#1a150a center/cover;padding:0}#kv-tut .play span{display:inline-block;width:58px;height:58px;line-height:58px;border-radius:50%;background:linear-gradient(135deg,#ffe08a,#f2a900);color:#140e00;font-size:22px}#kv-tut .play small{position:absolute;bottom:6px;left:6px;background:#000;color:#fff;border-radius:6px;padding:2px 6px;font-size:12px}#kv-tut h3{margin:10px 8px 8px;font-size:16px}#kv-tut .yt,#kv-tut .x{display:inline-block;font:600 14px/1 Tajawal,system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid #6b5220;background:none;color:#ffcf4d;text-decoration:none;cursor:pointer}#kv-tut .yt{margin-bottom:12px}html[data-theme=light] #kv-tut .in{background:#fff;color:#1f1a0e;border-color:#dcc98f}html[data-theme=light] #kv-tut h2,html[data-theme=light] #kv-tut .yt,html[data-theme=light] #kv-tut .x{color:#6b4a00}html[data-theme=light] #kv-tut article{border-color:#e8dcb4}';
+function make(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text)e.textContent=text;return e}
+function tutorials(from){
+  if(document.getElementById('kv-tut'))return;
+  var st=make('style');st.textContent=VCSS;
+  var box=make('div');box.id='kv-tut';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','الشروحات');
+  var inner=make('div','in'),head=make('header'),x=make('button','x','إغلاق'),list=make('div','list');
+  x.type='button';head.appendChild(make('h2','','الشروحات'));head.appendChild(x);inner.appendChild(head);inner.appendChild(list);box.appendChild(inner);
+  VIDEOS.forEach(function(v){
+    var card=make('article'),frame=make('div','frame'),play=make('button','play');
+    play.type='button';play.setAttribute('aria-label','شغّل الشرح');play.style.backgroundImage='url(https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg)';
+    play.appendChild(make('span','','▶'));play.appendChild(make('small','',v[2]));
+    play.onclick=function(){
+      // مقطع واحد يشتغل بالمرة
+      [].forEach.call(list.querySelectorAll('iframe'),function(f){f.parentNode.replaceChild(f.kvPlay,f)});
+      var f=make('iframe');f.kvPlay=play;f.title=v[1];f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+      f.src='https://www.youtube-nocookie.com/embed/'+v[0]+'?autoplay=1&playsinline=1&rel=0';frame.replaceChild(f,play);
+    };
+    var yt=make('a','yt','افتح في يوتيوب');yt.href='https://www.youtube.com/watch?v='+v[0];yt.target='_blank';yt.rel='noopener';
+    frame.appendChild(play);card.appendChild(frame);card.appendChild(make('h3','',v[1]));card.appendChild(yt);list.appendChild(card);
+  });
+  function close(){box.remove();st.remove();document.body.style.overflow='';document.removeEventListener('keydown',key);from.focus()}
+  function key(e){if(e.key==='Escape')close()}
+  x.onclick=close;box.onclick=function(e){if(e.target===box)close()};document.addEventListener('keydown',key);
+  document.head.appendChild(st);document.body.appendChild(box);document.body.style.overflow='hidden';x.focus();
+}
 function boot(){
   var st=document.createElement('style');
-  st.textContent='#kv-bar{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:12px 16px 0;direction:rtl}html[lang=en] #kv-bar{direction:ltr}#kv-bar>*{font:600 14px/1 Tajawal,system-ui,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid #6b5220;background:#0d0b07;color:#ffcf4d;cursor:pointer;text-decoration:none}#kv-bar>a{background:linear-gradient(135deg,#ffe08a,#f2a900);color:#140e00;border-color:transparent}html[data-theme=light] #kv-bar>button{background:#fff;color:#6b4a00;border-color:#dcc98f}#kv-bar>:focus-visible{outline:2px solid #f2a900;outline-offset:2px}';
+  st.textContent='#kv-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;box-sizing:border-box;padding:12px 12px 0;direction:rtl}#kv-bar>#kv-shop{order:1}#kv-bar>#kv-vid{order:2}#kv-bar>#kv-wa{order:3}#kv-bar>#kv-th{order:4;margin-inline-start:auto}#kv-bar>#kv-lg{order:5}@media(max-width:420px){#kv-bar>#kv-shop,#kv-bar>#kv-vid,#kv-bar>#kv-th,#kv-bar>#kv-lg{font-size:13px;padding:9px 10px}}@media(max-width:480px){html[data-kv=cust] #kv-bar::after{content:"";order:4;flex-basis:100%}html[data-kv=cust] #kv-bar>#kv-wa{order:2}html[data-kv=cust] #kv-bar>#kv-th{order:3}html[data-kv=cust] #kv-bar>#kv-vid{order:5}html[data-kv=cust] #kv-bar>#kv-lg{order:6;margin-inline-start:auto}}html[lang=en] #kv-bar{direction:ltr}#kv-bar>*{font:600 14px/1 Tajawal,system-ui,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid #6b5220;background:#0d0b07;color:#ffcf4d;cursor:pointer;text-decoration:none}#kv-bar>a{background:linear-gradient(135deg,#ffe08a,#f2a900);color:#140e00;border-color:transparent}html[data-theme=light] #kv-bar>button{background:#fff;color:#6b4a00;border-color:#dcc98f}#kv-bar>:focus-visible{outline:2px solid #f2a900;outline-offset:2px}';
   var kv=document.getElementById('steps')?'cust':document.getElementById('g')?'admin':'';if(kv){document.documentElement.setAttribute('data-kv',kv);st.textContent+=CSS}
   document.head.appendChild(st);
   var bar=document.createElement('div');bar.id='kv-bar';
   var th=btn('',function(){theme=theme==='dark'?'light':'dark';save();apply()});
   var lg=btn('',function(){lang=lang==='ar'?'en':'ar';save();apply()});
   var shop=btn('');shop.href='https://kevoplus.com';shop.target='_blank';shop.rel='noopener';
-  [th,lg,shop].forEach(function(e){bar.appendChild(e)});
+  th.id='kv-th';lg.id='kv-lg';shop.id='kv-shop';
+  var vid=kv==='cust'?btn('',function(){tutorials(vid)}):null;if(vid)vid.id='kv-vid';
+  [shop,vid,th,lg].forEach(function(e){if(e)bar.appendChild(e)});
   document.body.insertBefore(bar,document.body.firstChild);
   function apply(){
     var h=document.documentElement,dir=lang==='en'?'ltr':'rtl';
@@ -42,6 +72,7 @@ function boot(){
     th.textContent=theme==='dark'?(lang==='en'?'☀ Light':'☀ فاتح'):(lang==='en'?'☾ Dark':'☾ داكن');
     lg.textContent=lang==='ar'?'English':'العربية';
     shop.textContent=lang==='en'?'Go to store':'الذهاب للمتجر';
+    if(vid)vid.textContent=lang==='en'?'▶ Tutorials':'▶ الشروحات';
     node(document.body);
   }
   apply();
