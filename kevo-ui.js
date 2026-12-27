@@ -24,6 +24,31 @@ function node(n){
   for(var c=n.firstChild;c;c=c.nextSibling)node(c);
 }
 function btn(t,f){var b=document.createElement(f?'button':'a');b.type='button';b.textContent=t;if(f)b.onclick=f;return b}
+// الحركة الناعمة: تتوقف لو الجهاز مفعّل تقليل الحركة
+var EASE='cubic-bezier(.22,1,.36,1)';
+function calm(){return !Element.prototype.animate||window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+function smooth(f){if(calm()||!document.startViewTransition)f();else document.startViewTransition(f)}
+function motion(){
+  // الأسئلة الشائعة تنفتح وتنقفل بالتدريج
+  document.addEventListener('click',function(e){
+    var s=e.target.closest&&e.target.closest('summary');if(!s||calm())return;
+    var d=s.parentNode;e.preventDefault();
+    var from=d.offsetHeight;if(d.kvA)d.kvA.cancel();
+    var open=!d.open||d.kvC;d.style.boxSizing='border-box';d.open=open;var to=d.offsetHeight;d.open=true;d.kvC=!open;
+    d.style.overflow='hidden';
+    d.kvA=d.animate({height:[from+'px',to+'px']},{duration:320,easing:EASE});
+    d.kvA.onfinish=function(){d.open=open;d.kvC=false;d.kvA=null;d.style.overflow='';d.style.boxSizing=''};
+  });
+  // «عرض المزيد»: الألعاب الجديدة تطلع وحدة ورا الثانية
+  document.addEventListener('click',function(e){
+    if(calm()||!(e.target.closest&&e.target.closest('button')))return;
+    var hid=[].filter.call(document.querySelectorAll('.games a'),function(a){return !a.offsetWidth});
+    if(!hid.length)return;
+    setTimeout(function(){hid.filter(function(a){return a.offsetWidth}).forEach(function(a,i){
+      a.animate([{opacity:0,transform:'translateY(18px) scale(.95)'},{opacity:1,transform:'none'}],{duration:420,delay:i*55,easing:EASE,fill:'backwards'});
+    })},0);
+  },true);
+}
 // الشروحات: أي مقطع جديد ينضاف سطر هنا
 var VIDEOS=[['bShLVTqCLlk','شرح الحساب الأوفلاين','2:04'],['wELy48kQdlE','شرح الحساب الأونلاين','2:15']];
 var VCSS='#kv-tut{position:fixed;inset:0;z-index:99;background:rgba(0,0,0,.82);overflow:auto;padding:20px 12px;box-sizing:border-box;font-family:Tajawal,system-ui,sans-serif}#kv-tut .in{max-width:760px;margin:0 auto;background:#0d0b07;color:#f4ecd8;border:1px solid #6b5220;border-radius:18px 4px;padding:16px}#kv-tut header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}#kv-tut h2{margin:0;font-size:22px;color:#ffcf4d}#kv-tut .list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}#kv-tut article{border:1px solid #3d3118;border-radius:12px;overflow:hidden;text-align:center}#kv-tut .frame{position:relative;aspect-ratio:16/9;background:#000}#kv-tut .frame>*{position:absolute;inset:0;width:100%;height:100%;border:0}#kv-tut .play{cursor:pointer;background:#1a150a center/cover;padding:0}#kv-tut .play span{display:inline-block;width:58px;height:58px;line-height:58px;border-radius:50%;background:linear-gradient(135deg,#ffe08a,#f2a900);color:#140e00;font-size:22px}#kv-tut .play small{position:absolute;bottom:6px;left:6px;background:#000;color:#fff;border-radius:6px;padding:2px 6px;font-size:12px}#kv-tut h3{margin:10px 8px 8px;font-size:16px}#kv-tut .yt,#kv-tut .x{display:inline-block;font:600 14px/1 Tajawal,system-ui,sans-serif;padding:9px 14px;border-radius:999px;border:1px solid #6b5220;background:none;color:#ffcf4d;text-decoration:none;cursor:pointer}#kv-tut .yt{margin-bottom:12px}html[data-theme=light] #kv-tut .in{background:#fff;color:#1f1a0e;border-color:#dcc98f}html[data-theme=light] #kv-tut h2,html[data-theme=light] #kv-tut .yt,html[data-theme=light] #kv-tut .x{color:#6b4a00}html[data-theme=light] #kv-tut article{border-color:#e8dcb4}';
@@ -47,23 +72,40 @@ function tutorials(from){
     var yt=make('a','yt','افتح في يوتيوب');yt.href='https://www.youtube.com/watch?v='+v[0];yt.target='_blank';yt.rel='noopener';
     frame.appendChild(play);card.appendChild(frame);card.appendChild(make('h3','',v[1]));card.appendChild(yt);list.appendChild(card);
   });
-  function close(){box.remove();st.remove();document.body.style.overflow='';document.removeEventListener('keydown',key);from.focus()}
+  var closing=false;
+  // تكبر من مكان الزر وترجع له
+  function play(back){
+    var a=from.getBoundingClientRect(),b=inner.getBoundingClientRect();
+    inner.style.transformOrigin=(a.left+a.width/2-b.left)+'px '+(a.top+a.height/2-b.top)+'px';
+    var k=[{opacity:0,transform:'scale(.35)'},{opacity:1,transform:'none'}],o={duration:back?260:420,easing:EASE,direction:back?'reverse':'normal',fill:'both'};
+    box.animate([{opacity:0},{opacity:1}],o);
+    return inner.animate(k,o);
+  }
+  function done(){box.remove();st.remove();document.body.style.overflow='';from.focus()}
+  function close(){
+    if(closing)return;closing=true;document.removeEventListener('keydown',key);
+    if(calm()){done();return}
+    [].forEach.call(list.querySelectorAll('iframe'),function(f){f.parentNode.replaceChild(f.kvPlay,f)});
+    play(true).onfinish=done;
+  }
   function key(e){if(e.key==='Escape')close()}
   x.onclick=close;box.onclick=function(e){if(e.target===box)close()};document.addEventListener('keydown',key);
-  document.head.appendChild(st);document.body.appendChild(box);document.body.style.overflow='hidden';x.focus();
+  document.head.appendChild(st);document.body.appendChild(box);document.body.style.overflow='hidden';if(!calm())play(false);x.focus();
 }
 function boot(){
   var st=document.createElement('style');
-  st.textContent='#kv-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;box-sizing:border-box;padding:12px 12px 0;direction:rtl}#kv-bar>#kv-shop{order:1}#kv-bar>#kv-vid{order:2}#kv-bar>#kv-wa{order:3}#kv-bar>#kv-th{order:4;margin-inline-start:auto}#kv-bar>#kv-lg{order:5}@media(max-width:420px){#kv-bar>#kv-shop,#kv-bar>#kv-vid,#kv-bar>#kv-th,#kv-bar>#kv-lg{font-size:13px;padding:9px 10px}}@media(max-width:480px){html[data-kv=cust] #kv-bar::after{content:"";order:4;flex-basis:100%}html[data-kv=cust] #kv-bar>#kv-wa{order:2}html[data-kv=cust] #kv-bar>#kv-th{order:3}html[data-kv=cust] #kv-bar>#kv-vid{order:5}html[data-kv=cust] #kv-bar>#kv-lg{order:6;margin-inline-start:auto}}html[lang=en] #kv-bar{direction:ltr}#kv-bar>*{font:600 14px/1 Tajawal,system-ui,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid #6b5220;background:#0d0b07;color:#ffcf4d;cursor:pointer;text-decoration:none}#kv-bar>a{background:linear-gradient(135deg,#ffe08a,#f2a900);color:#140e00;border-color:transparent}html[data-theme=light] #kv-bar>button{background:#fff;color:#6b4a00;border-color:#dcc98f}#kv-bar>:focus-visible{outline:2px solid #f2a900;outline-offset:2px}';
+  st.textContent='#kv-bar{display:flex;gap:6px;flex-wrap:wrap;align-items:center;width:100%;box-sizing:border-box;padding:12px 12px 0;direction:rtl}#kv-bar>#kv-shop{order:1}#kv-bar>#kv-vid{order:2}#kv-bar>#kv-wa{order:3}#kv-bar>#kv-th{order:4;margin-inline-start:auto}#kv-bar>#kv-lg{order:5}@media(max-width:420px){#kv-bar>#kv-shop,#kv-bar>#kv-vid,#kv-bar>#kv-th,#kv-bar>#kv-lg{font-size:13px;padding:9px 10px}}@media(max-width:480px){html[data-kv] #kv-bar::after{content:"";order:4;flex-basis:100%}html[data-kv] #kv-bar>#kv-wa{order:2}html[data-kv] #kv-bar>#kv-th{order:3}html[data-kv] #kv-bar>#kv-vid{order:5}html[data-kv] #kv-bar>#kv-lg{order:6;margin-inline-start:auto}}html[lang=en] #kv-bar{direction:ltr}#kv-bar>*{font:600 14px/1 Tajawal,system-ui,sans-serif;padding:10px 14px;border-radius:999px;border:1px solid #6b5220;background:#0d0b07;color:#ffcf4d;cursor:pointer;text-decoration:none}#kv-bar>a{background:linear-gradient(135deg,#ffe08a,#f2a900);color:#140e00;border-color:transparent}html[data-theme=light] #kv-bar>button{background:#fff;color:#6b4a00;border-color:#dcc98f}#kv-bar>:focus-visible{outline:2px solid #f2a900;outline-offset:2px}#kv-bar>*{transition:transform .22s cubic-bezier(.22,1,.36,1),filter .22s,background-color .35s,color .35s,border-color .35s}#kv-bar>*:hover{transform:translateY(-2px);filter:brightness(1.12)}#kv-bar>*:active{transform:scale(.93)}::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}@media(prefers-reduced-motion:reduce){#kv-bar>*{transition:none}}';
   var kv=document.getElementById('steps')?'cust':document.getElementById('g')?'admin':'';if(kv){document.documentElement.setAttribute('data-kv',kv);st.textContent+=CSS}
   document.head.appendChild(st);
   var bar=document.createElement('div');bar.id='kv-bar';
-  var th=btn('',function(){theme=theme==='dark'?'light':'dark';save();apply()});
-  var lg=btn('',function(){lang=lang==='ar'?'en':'ar';save();apply()});
+  var th=btn('',function(){theme=theme==='dark'?'light':'dark';save();smooth(apply)});
+  var lg=btn('',function(){lang=lang==='ar'?'en':'ar';save();smooth(apply)});
   var shop=btn('');shop.href='https://kevoplus.com';shop.target='_blank';shop.rel='noopener';
   th.id='kv-th';lg.id='kv-lg';shop.id='kv-shop';
-  var vid=kv==='cust'?btn('',function(){tutorials(vid)}):null;if(vid)vid.id='kv-vid';
-  [shop,vid,th,lg].forEach(function(e){if(e)bar.appendChild(e)});
+  var vid=kv?btn('',function(){tutorials(vid)}):null;if(vid)vid.id='kv-vid';
+  // صفحة العميل تضيف زر الواتساب بنفسها
+  var wa=kv==='admin'?btn(''):null;if(wa){wa.id='kv-wa';wa.href='https://wa.me/966538194527';wa.target='_blank';wa.rel='noopener'}
+  [shop,vid,wa,th,lg].forEach(function(e){if(e)bar.appendChild(e)});
   document.body.insertBefore(bar,document.body.firstChild);
   function apply(){
     var h=document.documentElement,dir=lang==='en'?'ltr':'rtl';
@@ -73,9 +115,11 @@ function boot(){
     lg.textContent=lang==='ar'?'English':'العربية';
     shop.textContent=lang==='en'?'Go to store':'الذهاب للمتجر';
     if(vid)vid.textContent=lang==='en'?'▶ Tutorials':'▶ الشروحات';
+    if(wa)wa.textContent=lang==='en'?'WhatsApp':'واتساب';
     node(document.body);
   }
   apply();
+  motion();
   new MutationObserver(function(l){l.forEach(function(m){if(m.type==='childList')[].forEach.call(m.addedNodes,node);else node(m.target)})}).observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['placeholder']});
   window.kevoT=function(s){return lang==='en'?tr(s):s};
 }
