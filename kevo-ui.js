@@ -63,7 +63,8 @@ function soft(kv){
     if(calm()){e.hidden=!show;return}
     e.hidden=false;var top=getComputedStyle(e).marginTop,to=show?e.getBoundingClientRect().height:0;
     e.style.overflow='hidden';
-    var a=e.kvA=e.animate(less()?[{opacity:show?0:1},{opacity:show?1:0}]:[{height:from+'px',marginTop:from?top:'0px',opacity:from?1:0},{height:to+'px',marginTop:show?top:'0px',opacity:show?1:0}],{duration:320,easing:EASE,fill:'forwards'});
+    // الفتح والإغلاق يتحرك حتى مع تقليل الحركة، مثل الأسئلة الشائعة
+    var a=e.kvA=e.animate([{height:from+'px',marginTop:from?top:'0px',opacity:from?1:0},{height:to+'px',marginTop:show?top:'0px',opacity:show?1:0}],{duration:320,easing:EASE,fill:'forwards'});
     a.onfinish=function(){e.hidden=!show;a.cancel();e.kvA=null;e.style.overflow=''};
   };
   new MutationObserver(function(l){l.forEach(function(m){
