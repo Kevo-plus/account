@@ -6,6 +6,9 @@
 <body style="margin:0;background:#000;color:#f4ecd8;font-family:system-ui,sans-serif;text-align:center" dir="rtl">
 <p id="w" style="padding:40px">لحظة...</p>
 <script>
+// ما تنفتح داخل موقع غريب، إلا لوحة المالك
+if(top!==self){var up='';try{up=location.ancestorOrigins?location.ancestorOrigins[location.ancestorOrigins.length-1]:new URL(document.referrer).origin}catch(e){}
+if(up!=='https://codes.edit.kevoplus.com'){document.documentElement.textContent='';throw new Error('framed')}}
 var API='https://script.google.com/macros/s/AKfycbzNA6_WYKdxEKGFEAMOMQ25GY5kBF7mCuLYwGaBcRCnqQ0sTFPDOxW1a6VkssBYOb7DXQ/exec';
 function call(f,a){return fetch(API+'?api='+f,{method:'POST',credentials:'omit',body:JSON.stringify(a)}).then(function(r){return r.json()})}
 function runner(ok,bad){var o={withSuccessHandler:function(f){return runner(f,bad)},withFailureHandler:function(f){return runner(ok,f)}};
