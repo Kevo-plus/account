@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://challenges.cloudflare.com https://codes.kevoplus.com/kevo-ui.js; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://kevo-gate.kevoplus.workers.dev https://script.google.com/macros/s/ https://script.googleusercontent.com https://challenges.cloudflare.com; img-src 'self' data: https://*.salla.network https://*.salla.sa https://cdn.jsdelivr.net https://i.ytimg.com; frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com; base-uri 'none'; form-action 'none'">
 <link rel="icon" type="image/png" href="https://cdn.files.salla.network/theme/3549500/95fe896e-9de7-429f-a80e-daf849dd3dd8-original.png">
 <link rel="apple-touch-icon" href="https://cdn.files.salla.network/theme/3549500/ff63c267-c9d9-4698-9fc1-509610f45602-original.png">
 <title>KEVO</title>
@@ -11,8 +12,11 @@ if(top!==self){var up='';try{up=location.ancestorOrigins?location.ancestorOrigin
 if(up!=='https://codes.edit.kevoplus.com'){document.documentElement.textContent='';throw new Error('framed')}}
 var API='https://script.google.com/macros/s/AKfycbzNA6_WYKdxEKGFEAMOMQ25GY5kBF7mCuLYwGaBcRCnqQ0sTFPDOxW1a6VkssBYOb7DXQ/exec';
 function call(f,a){return fetch(API+'?api='+f,{method:'POST',credentials:'omit',body:JSON.stringify(a)}).then(function(r){return r.json()})}
+// الدخول يمر على الحارس في Cloudflare، ولو وقف يروح للسكربت مباشرة
+var GATE='https://kevo-gate.kevoplus.workers.dev/';
+function login(a){return fetch(GATE,{method:'POST',credentials:'omit',body:JSON.stringify(a)}).then(function(r){if(!r.ok)throw 0;return r.json()}).catch(function(){return call('verify',a)})}
 function runner(ok,bad){var o={withSuccessHandler:function(f){return runner(f,bad)},withFailureHandler:function(f){return runner(ok,f)}};
-['verify','confirmCode','getAccount','getCode'].forEach(function(n){o[n]=function(){call(n,[].slice.call(arguments)).then(ok,bad)}});return o}
+['verify','confirmCode','getAccount','getCode'].forEach(function(n){o[n]=function(){var a=[].slice.call(arguments);(n==='verify'?login(a):call(n,a)).then(ok,bad)}});return o}
 window.google={script:{run:runner()}};
-call('page',[]).then(function(r){document.open();document.write(r.html);document.close()},function(){document.getElementById('w').textContent='صار خلل، حدّث الصفحة.'});
+call('page',[]).then(function(r){if(!r.html)throw 0;return r}).then(function(r){document.open();document.write(r.html);document.close()},function(){document.getElementById('w').textContent='صار خلل، حدّث الصفحة.'});
 </script>
